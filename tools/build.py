@@ -20,6 +20,7 @@ PAGE_URL = "https://lexifina.github.io/awesome-formal-law/"
 START, END = "<!-- list:start -->", "<!-- list:end -->"
 
 REGIONS = ["Multi-jurisdiction", "Americas", "Europe", "Asia and Pacific", "Africa"]
+HISTORICAL = "Historical"  # law codes no longer in force: their own table, after every other section
 SECTIONS = [
     ("framework", "Frameworks and templates", "Lean libraries and templates for legal rules, not tied to one jurisdiction."),
     ("tool", "Tools", "Search, comparison, testing and analysis around formalisations."),
@@ -146,12 +147,14 @@ def main():
     live = [e for e in reg if key(e) not in missing]
     stars = lambda e: -(stats.get(key(e), {}).get("stars") or 0)
 
-    juris = [e for e in live if e["section"] == "jurisdiction"]
+    hist = [e for e in live if e["section"] == "jurisdiction" and e["region"] == HISTORICAL]
+    juris = [e for e in live if e["section"] == "jurisdiction" and e["region"] != HISTORICAL]
     places = {e["jurisdiction"].split(":")[0] for e in juris if e["region"] != "Multi-jurisdiction"}
     eu = "European Union" in places
     where = f"{len(places) - eu} countries" + (" and the EU" if eu else "")
     out = [f"{len(live)} projects. {len(juris)} of them formalise the law of {where}, with their states and cities, "
-           f"or of many places at once. Licences and stars as GitHub or GitLab report them on {stats.get('_checked', '?')}.", ""]
+           f"or of many places at once" + (f", and {len(hist)} formalise historical law codes" if hist else "") +
+           f". Licences and stars as GitHub or GitLab report them on {stats.get('_checked', '?')}.", ""]
     for region in REGIONS:
         rows = sorted([e for e in juris if e["region"] == region], key=lambda e: (e["jurisdiction"], stars(e)))
         if region != "Multi-jurisdiction":
@@ -167,6 +170,9 @@ def main():
     for sec, title, blurb in SECTIONS:
         rows = sorted([e for e in live if e["section"] == sec], key=stars)
         out += [f"## {title}", "", blurb, ""] + table(rows, stats) + [""]
+    if hist:
+        out += ["## Historical", "", "Law codes no longer in force.", ""] + \
+               table(sorted(hist, key=lambda e: (e["jurisdiction"], stars(e))), stats, first_col="Where") + [""]
 
     text = open(README, encoding="utf-8").read()
     a, b = text.index(START) + len(START), text.index(END)
@@ -200,12 +206,12 @@ def write_page(live, stats):
         ms = method_names(e)
         rows.append({"p": name, "u": f"https://github.com/{name}" if e.get("repo") else e["url"],
                      "k": KIND[e["section"]], "w": e.get("jurisdiction") or KIND[e["section"]],
-                     "r": e.get("region", ""), "x": e["jurisdiction"].split(":")[0] if e.get("region") not in (None, "Multi-jurisdiction") else "",
+                     "r": e.get("region", ""), "x": e["jurisdiction"].split(":")[0] if e.get("region") not in (None, "Multi-jurisdiction", HISTORICAL) else "",
                      "c": e["covers"], "m": ms, "f": sorted({families.get(m, "Other") for m in ms}),
                      "l": licence(s.get("license")), "s": s.get("stars") or 0, "n": s.get("lean_files"),
                      "t": bool(s.get("truncated")), "d": s.get("created", "")})
     data = json.dumps(rows, ensure_ascii=False).replace("</", "<\\/")
-    order = json.dumps({"k": list(KIND.values()), "r": REGIONS}, ensure_ascii=False)
+    order = json.dumps({"k": list(KIND.values()), "r": REGIONS + [HISTORICAL]}, ensure_ascii=False)
     checked = html.escape(stats.get("_checked", "?"))
     os.makedirs(os.path.dirname(PAGE), exist_ok=True)
     open(PAGE, "w", encoding="utf-8", newline="\n").write(

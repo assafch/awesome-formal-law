@@ -3,15 +3,15 @@
     python tools/check.py                 # check registry.json
     python tools/check.py --changed a b   # also fail if any listed path is a generated file
 
-Generated files (README.md lists, data/stats.json, docs/index.html) are rebuilt after each merge by
-.github/workflows/build.yml, so pull requests that edit them would clash with each other.
+Generated files (README.md lists, data/stats.json, docs/index.html) are rebuilt with tools/build.py after each
+merge, so pull requests that edit them would clash with each other.
 """
 import json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GENERATED = {"README.md", "data/stats.json", "docs/index.html"}
 SECTIONS = {"jurisdiction", "framework", "tool", "approach", "list", "data"}
-REGIONS = {"Multi-jurisdiction", "Americas", "Europe", "Asia and Pacific", "Africa"}
+REGIONS = {"Multi-jurisdiction", "Americas", "Europe", "Asia and Pacific", "Africa", "Historical"}
 
 
 def problems(reg):
