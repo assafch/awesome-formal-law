@@ -48,7 +48,8 @@
   "Go": "General-purpose code",
   "Bend": "General-purpose code",
   "Muro": "Legal rule language",
-  "Juris": "Legal rule language"
+  "Juris": "Legal rule language",
+  "Stone": "Legal rule language"
  },
  "entries": [
   {
@@ -309,13 +310,6 @@
    "covers": "National tax law"
   },
   {
-   "repo": "lexifina/lean-eu-law",
-   "section": "jurisdiction",
-   "region": "Europe",
-   "jurisdiction": "European Union",
-   "covers": "EU Treaties, Charter and acts; French and German law in force"
-  },
-  {
    "repo": "MaCeeeee/konflikt-lesarten",
    "section": "jurisdiction",
    "region": "Europe",
@@ -572,13 +566,6 @@
    "covers": "Statutes: cited articles, paragraphs and items exist"
   },
   {
-   "repo": "takanotaiga/jp-law-verification-",
-   "section": "jurisdiction",
-   "region": "Asia and Pacific",
-   "jurisdiction": "Japan",
-   "covers": "Every revision in the e-Gov archive: structure and citations"
-  },
-  {
    "repo": "Unjuno/japan-tax-law-lean",
    "section": "jurisdiction",
    "region": "Asia and Pacific",
@@ -707,7 +694,7 @@
    "covers": "Contract law doctrine (course project)"
   },
   {
-   "repo": "snissn/lean-us-law-index",
+   "repo": "tree-db/lean-us-law-index",
    "section": "tool",
    "covers": "Search and fault atlas for lexifina/lean-us-law",
    "method": "Go"
@@ -1145,7 +1132,7 @@
    "covers": "All 5,874 federal Acts and regulations: structural audit"
   },
   {
-   "repo": "dsanchezp18/leyes-ecuador-lean",
+   "repo": "dsanchezp18/montecristi-lean",
    "section": "jurisdiction",
    "region": "Americas",
    "jurisdiction": "Ecuador",
@@ -2034,7 +2021,7 @@
    "method": "Muro"
   },
   {
-   "repo": "caarlos0/mcr-law-lean",
+   "repo": "caarlos0/lean-brlaw",
    "section": "jurisdiction",
    "region": "Americas",
    "jurisdiction": "Brazil: Marechal Cândido Rondon",
@@ -2377,13 +2364,6 @@
    "method": "Rocq"
   },
   {
-   "repo": "lexifina/us-caselaw-lean-work",
-   "section": "jurisdiction",
-   "region": "Americas",
-   "jurisdiction": "United States",
-   "covers": "US case law in Lean: code, audits and results"
-  },
-  {
    "repo": "CarterCole/lean-law-core",
    "section": "framework",
    "covers": "Shared definitions: structure, references, rule kinds, amounts, dates"
@@ -2416,12 +2396,6 @@
    "method": "Python"
   },
   {
-   "repo": "lexifina/tax-monitoring",
-   "section": "tool",
-   "covers": "Monitors tax law for lean-tax-models: official sources to tested Lean",
-   "method": "Python"
-  },
-  {
    "repo": "demolombe/law-oracle",
    "section": "approach",
    "covers": "Rules as code with checked verdicts: Catala, Z3 and Lean",
@@ -2438,6 +2412,159 @@
    "section": "approach",
    "covers": "A standard for citing law so that references can be checked",
    "method": "Data format"
+  },
+  {
+   "repo": "chaitanyarahalkar/india-lean",
+   "section": "jurisdiction",
+   "region": "Asia and Pacific",
+   "jurisdiction": "India",
+   "covers": "Central legislation of India in force"
+  },
+  {
+   "repo": "Fuyh314/SinoLex",
+   "section": "jurisdiction",
+   "region": "Asia and Pacific",
+   "jurisdiction": "China",
+   "covers": "Securities regulation: rules and multi-step state checks"
+  },
+  {
+   "repo": "hasanimer/mevzuatlean",
+   "section": "jurisdiction",
+   "region": "Europe",
+   "jurisdiction": "Turkey",
+   "covers": "Turkish legislation: cross-references and entry-into-force checks"
+  },
+  {
+   "repo": "isabellereks/lean-ai-policy",
+   "section": "jurisdiction",
+   "region": "Americas",
+   "jurisdiction": "United States",
+   "covers": "Federal and state technology policy laws: coverage, incident deadlines and preemption compared"
+  },
+  {
+   "repo": "jyjung-pineipfirm/kr-ip-law-lean",
+   "section": "jurisdiction",
+   "region": "Asia and Pacific",
+   "jurisdiction": "South Korea",
+   "covers": "Intellectual property statutes, decrees, rules and fee schedules: articles cross-checked"
+  },
+  {
+   "repo": "Kierkegaardist/Grunnleanen",
+   "section": "jurisdiction",
+   "region": "Europe",
+   "jurisdiction": "Norway",
+   "covers": "The Constitution of Norway (Grunnloven), with interactive simulators"
+  },
+  {
+   "repo": "miyosep/korean-law-lean",
+   "section": "jurisdiction",
+   "region": "Asia and Pacific",
+   "jurisdiction": "South Korea",
+   "covers": "Impeachment grounds against the Chief Justice, analysed conditionally under Constitutional Court precedents"
+  },
+  {
+   "repo": "ridwan-sharomi/lean-nigeria-s134",
+   "section": "jurisdiction",
+   "region": "Africa",
+   "jurisdiction": "Nigeria",
+   "covers": "Constitution of 1999, section 134: presidential election win rule under contested readings"
+  },
+  {
+   "repo": "serithemage/law-semantic-diff",
+   "section": "tool",
+   "covers": "Amendment impact on Korean statutes: reference graph, before/after counterexamples",
+   "method": "Catala, Z3, Python"
+  },
+  {
+   "url": "https://github.com/Formalized-UA-Law",
+   "section": "jurisdiction",
+   "region": "Europe",
+   "jurisdiction": "Ukraine",
+   "covers": "Ukrainian law in 37 small repositories, one per topic: Constitution, codes, references and sanctions"
+  },
+  {
+   "repo": "45ck/lean-australian-law",
+   "section": "jurisdiction",
+   "region": "Asia and Pacific",
+   "jurisdiction": "Australia",
+   "covers": "Selected Commonwealth and NSW legislation as executable rules, with pinned source texts"
+  },
+  {
+   "repo": "doomdagadiggiedahdah/lean-california-law",
+   "section": "jurisdiction",
+   "region": "Americas",
+   "jurisdiction": "United States: California",
+   "covers": "California statutes, section by section, as runnable rules beside the official text"
+  },
+  {
+   "repo": "essamgouda97/lean-egyptian-law",
+   "section": "jurisdiction",
+   "region": "Africa",
+   "jurisdiction": "Egypt",
+   "covers": "2014 Constitution (work, pay, taxes) and salary tax of Income Tax Law 91/2005"
+  },
+  {
+   "repo": "hamley241/we-the-provers",
+   "section": "jurisdiction",
+   "region": "Americas",
+   "jurisdiction": "United States",
+   "covers": "The Constitution, its amendments and procedures, with dated text"
+  },
+  {
+   "repo": "mirzaherdic/bih-law-lean",
+   "section": "jurisdiction",
+   "region": "Europe",
+   "jurisdiction": "Bosnia and Herzegovina",
+   "covers": "Contradictions in state, entity, Brčko and cantonal legislation, each proved"
+  },
+  {
+   "repo": "QuiqueAlfa/lean-derecho-espanol",
+   "section": "jurisdiction",
+   "region": "Europe",
+   "jurisdiction": "Spain",
+   "covers": "Cross-references in 8,878 consolidated BOE state norms: missing or repealed targets"
+  },
+  {
+   "repo": "raduuuuu/lean-ro-law",
+   "section": "jurisdiction",
+   "region": "Europe",
+   "jurisdiction": "Romania",
+   "covers": "Consolidated acts: broken and stale citations and numbering errors, checked structurally"
+  },
+  {
+   "repo": "renoirvieir4/lean-brazilian-law",
+   "section": "jurisdiction",
+   "region": "Americas",
+   "jurisdiction": "Brazil",
+   "covers": "Constitution, Civil Code and criminal laws in one package, with joint checks"
+  },
+  {
+   "repo": "yogkshem-technology/filing-scrutiny-formalisation",
+   "section": "jurisdiction",
+   "region": "Asia and Pacific",
+   "jurisdiction": "India",
+   "covers": "Five Supreme Court of India filing-scrutiny rules for Special Leave Petitions",
+   "method": "Catala, Lean 4"
+  },
+  {
+   "repo": "DUCKJAIII/hk-rules-mcp",
+   "section": "jurisdiction",
+   "region": "Asia and Pacific",
+   "jurisdiction": "China: Hong Kong",
+   "covers": "Hong Kong salaries tax, stamp duty, MPF, employment and visa rules as checked calculators"
+  },
+  {
+   "repo": "rnlwpql0928-ui/kr-delegation-atlas",
+   "section": "jurisdiction",
+   "region": "Asia and Pacific",
+   "jurisdiction": "South Korea",
+   "covers": "Korean delegation chains from Acts to decrees, rules, annexes and municipal ordinances"
+  },
+  {
+   "repo": "remorses/stone-lang",
+   "section": "approach",
+   "covers": "Python-like language for laws and contracts, with solver checks for conflicts, gaps and cycles",
+   "method": "Stone, Z3"
   }
  ]
 }

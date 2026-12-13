@@ -116,7 +116,7 @@ def cells(e, s):
     else:
         u = urllib.parse.urlparse(e["url"])
         name = s.get("full_name") or u.path.strip("/")
-        link = f"[{name}]({e['url']}) ({ {'gitlab.com': 'GitLab'}.get(u.netloc, u.netloc) })"
+        link = f"[{name}]({e['url']}) ({ {'gitlab.com': 'GitLab', 'github.com': 'GitHub organisation'}.get(u.netloc, u.netloc) })"
     return [link, cell(covers), licence(s.get("license")), str(s.get("stars", "")), lean_count(s)]
 
 
